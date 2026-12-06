@@ -1,0 +1,41 @@
+GOOGLE EDITION - what it is
+- Same app, but (1) all data is saved in YOUR Google Drive folder "Senaka Cost Monitoring Data",
+  and (2) users can press "Sign in with Google" (password login still works unless you turn it off).
+- Your original app folder is untouched. This folder is a separate copy.
+- Tested here: the Drive saving/restoring (with a stand-in for Google) and the screens build.
+  NOT yet tested with a real Google account - expect to fix small things on the first real run.
+
+STEP A - Drive storage (10 minutes, free)
+1. Sign in to Google with the account that should OWN the data (e.g. kusal.senakagroup@gmail.com).
+2. Go to script.google.com > New project.
+3. Delete the sample code. Paste everything from "Google Drive Storage Script.gs".
+4. Change SECRET to a long random text (keep a copy - you need it in Step C).
+5. Deploy > New deployment > type: Web app > Execute as: Me > Who has access: Anyone > Deploy.
+   Allow the permissions it asks for. Copy the Web app URL (ends with /exec).
+6. Open that URL in a browser: you should see {"ok":true,...}.
+
+STEP B - Google sign-in (10 minutes, free)
+1. console.cloud.google.com > create a project (any name).
+2. APIs & Services > OAuth consent screen > External > fill app name, your email > save.
+   (Add your users' emails under "Test users" while it is in Testing mode, or click Publish app.)
+3. Credentials > Create credentials > OAuth client ID > Web application.
+   Authorized JavaScript origins: your live app address (e.g. https://senaka-cost.onrender.com).
+4. Copy the Client ID.
+
+STEP C - Put it online (Render free)
+Same as "HOW TO GO LIVE.txt" in Online Server Package, but use THIS folder, and instead of
+DATABASE_URL set three settings:
+  DRIVE_BRIDGE_URL = the /exec link from Step A
+  DRIVE_BRIDGE_SECRET = the SECRET from Step A
+  GOOGLE_CLIENT_ID = the Client ID from Step B
+Optional: PASSWORD_LOGIN = 0 to hide the password form (do this only after Google sign-in works).
+
+STEP D - Link each user
+Log in as Admin > Logins > type each person's Google email in the "Google email" column.
+Only listed emails can sign in.
+
+NOTES
+- Every change is copied to Drive within about 5 seconds. Files appear in the Drive folder by name
+  (db.json is the main data). Do not rename or edit them by hand.
+- Render free sleeps after 15 minutes idle; the first open takes about 30-60 seconds.
+- Google limits Apps Script daily use; this app saves little, so it should stay within the free limits.

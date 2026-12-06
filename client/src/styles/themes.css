@@ -1,0 +1,134 @@
+/* ===== Earth and sage colours, three styles (Heritage / Airy / Editorial) =====
+   Colour set is the same in all three; the style changes layout feel, shapes, shadows and fonts.
+   Chosen per person in the sidebar (see ThemePicker.jsx). */
+:root {
+  --navy-950: #163B37; --navy-900: #1F4A45; --navy-800: #2A5A54; --navy-700: #2E5E57; --navy-600: #3F7068;
+  --accent: #1F4A45; --accent-dark: #163B37; --accent-soft: #E3ECE7;
+  --gold: #C49A5A; --gold-soft: #F4EAD6; --sage: #8C9A87;
+  --terra: #B5573A; --terra-soft: #F3E1D6; --mist: #8C9A87; --mist-soft: #E9EDE5;
+  --amber: #A9793A; --amber-soft: #F4EAD6; --green: #3F7A55; --green-soft: #E1EEE4;
+  --ink: #1E3B37; --ink-muted: #5F6D66; --ink-faint: #A4AEA6;
+  --border: #E7E1D2; --border-strong: #D3CBB8;
+  --surface: #FFFFFF; --surface-alt: #F2EDE4; --surface-muted: #EAE3D4;
+  --radius: 14px; --radius-sm: 9px;
+  --sh1: 0 1px 2px rgba(22,59,55,.08), 0 3px 8px rgba(22,59,55,.07);
+  --sh2: 0 2px 4px rgba(22,59,55,.08), 0 10px 24px rgba(22,59,55,.12);
+  --sh3: 0 6px 12px rgba(22,59,55,.10), 0 22px 48px rgba(22,59,55,.20);
+  --shadow-sm: var(--sh1); --shadow-md: var(--sh3);
+  --font: "Jost", "Segoe UI", system-ui, Arial, sans-serif; --mono: "Jost", "Segoe UI", system-ui, Arial, sans-serif;
+  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --ease: cubic-bezier(.22,1,.36,1); --spring: cubic-bezier(.3,1.5,.5,1);
+}
+body { font-size: 13.5px; font-variant-numeric: lining-nums; }
+h1, h2, h3, h4, .brand-name, .topbar-title, .card-title, .modal-title { font-family: var(--display); font-weight: 600; letter-spacing: 0; font-variant-numeric: lining-nums; }
+.topbar-title { font-size: 21px; } .card-title { font-size: 16.5px; } .modal-title { font-size: 20px; }
+.brand-name { font-size: 18px; letter-spacing: .01em; }
+.nav-link { font-family: var(--display); font-size: 16px; font-weight: 600; letter-spacing: .01em; padding: 7px 10px; }
+.nav-group-label { font-family: var(--font); font-size: 9.5px; letter-spacing: .2em; color: var(--gold); }
+.nav-link.active { background: var(--gold); color: #163B37; border-left-color: transparent; box-shadow: 0 4px 12px rgba(0,0,0,.22); }
+.sidebar { box-shadow: 4px 0 24px rgba(22,59,55,.18); }
+.sidebar-footer { color: #BFC9BE; font-family: var(--font); }
+.sidebar-footer select, .sidebar-footer .btn { box-shadow: none; }
+.brand-sub { color: var(--gold); letter-spacing: .18em; }
+.topbar { box-shadow: 0 4px 16px rgba(22,59,55,.08); }
+
+/* ---------- shadows ---------- */
+.card { box-shadow: var(--sh1); transition: box-shadow .35s var(--ease), transform .35s var(--ease); }
+.card:hover { box-shadow: var(--sh2); }
+.btn { box-shadow: 0 1px 2px rgba(22,59,55,.12), 0 2px 6px rgba(22,59,55,.08); transition: transform .2s var(--spring), box-shadow .25s, background .2s, border-color .2s; }
+.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(22,59,55,.2); }
+.btn:active:not(:disabled) { transform: scale(.95); box-shadow: 0 1px 2px rgba(22,59,55,.2); }
+.btn-primary { background: linear-gradient(180deg, #2A5A54, #1F4A45); }
+.tab-btn { font-family: var(--display); font-size: 16px; transition: color .25s, border-color .25s, transform .25s var(--spring); }
+.tab-btn:hover { transform: translateY(-2px); }
+.tab-btn.active { text-shadow: 0 1px 0 rgba(196,154,90,.35); border-bottom-color: var(--gold); }
+.nav-link { transition: background .3s var(--ease), color .2s, transform .3s var(--spring), box-shadow .3s; }
+.nav-link:hover { transform: translateX(5px); background: rgba(255,255,255,.09); }
+input, select, textarea { transition: box-shadow .25s, border-color .25s; }
+input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(196,154,90,.35), 0 4px 12px rgba(22,59,55,.12); outline: none; border-color: var(--gold); }
+.table-wrap, table.table { border-radius: var(--radius-sm); }
+tbody tr { transition: background .2s, box-shadow .2s; }
+tbody tr:hover { background: rgba(196,154,90,.10); }
+.toast { box-shadow: var(--sh3); animation: toastIn .5s var(--spring); }
+
+/* ---------- motion ---------- */
+.page-fx { flex: 1; min-width: 0; display: flex; flex-direction: column; animation: pageIn .55s var(--ease) backwards; }
+.content > .card, .content > div > .card, .pd-panel { animation: riseIn .6s var(--ease) backwards; }
+.content > .card:nth-child(2), .pd-panel:nth-of-type(2) { animation-delay: .06s; }
+.content > .card:nth-child(3), .pd-panel:nth-of-type(3) { animation-delay: .12s; }
+.content > .card:nth-child(4), .pd-panel:nth-of-type(4) { animation-delay: .18s; }
+.modal-overlay, .login-wrap { animation: fadeIn .25s ease-out both; }
+.modal-overlay { backdrop-filter: blur(5px); background: rgba(14,38,35,.5); }
+.modal-dialog { box-shadow: var(--sh3); animation: popIn .45s var(--spring) both; border-radius: 18px; }
+.pd-tile .pd-tb, .card .kpi, .kpi { transition: transform .4s var(--spring), box-shadow .3s; }
+.kpi:hover { transform: scale(1.04); box-shadow: var(--sh2); }
+.zoomable { transition: transform .4s var(--ease); }
+.zoomable:hover { transform: scale(1.02); }
+.zoom-ctl { display: inline-flex; align-items: center; gap: 3px; background: rgba(255,255,255,.14); border-radius: 999px; padding: 2px 4px; }
+.zoom-ctl button { width: 22px; height: 22px; border: 0; border-radius: 50%; background: rgba(255,255,255,.2); color: #fff; font-size: 14px; line-height: 1; transition: transform .2s var(--spring), background .2s; }
+.zoom-ctl button:hover { transform: scale(1.2); background: rgba(255,255,255,.35); }
+.zoom-ctl span { font-size: 11px; min-width: 34px; text-align: center; }
+.zoom-pane { transition: width .45s var(--ease); }
+@keyframes pageIn { from { opacity: 0; transform: translateY(16px) scale(.985); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(22px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes popIn { 0% { opacity: 0; transform: scale(.82) translateY(14px); } 100% { opacity: 1; transform: none; } }
+@keyframes toastIn { from { opacity: 0; transform: translateY(24px) scale(.9); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* ================= STYLE 1: HERITAGE (default) =================
+   Deep teal menu, cream canvas, white rounded cards, gold highlight. */
+html[data-style="heritage"] body, html:not([data-style]) body { background: var(--surface-alt); }
+html[data-style="heritage"] .card, html:not([data-style]) .card { border-radius: 18px; border-color: #E9E3D3; }
+html[data-style="heritage"] .card-header { border-radius: 18px 18px 0 0; }
+html[data-style="heritage"] .btn { border-radius: 10px; }
+html[data-style="heritage"] .topbar { background: rgba(255,255,255,.92); }
+
+/* ================= STYLE 2: AIRY =================
+   Light floating menu, soft gradient canvas, frosted glass cards, pill buttons, Playfair headings. */
+html[data-style="airy"] { --display: "Playfair Display", Georgia, serif; --radius: 22px; --radius-sm: 12px; }
+html[data-style="airy"] .topbar-title { font-size: 19px; } html[data-style="airy"] .card-title { font-size: 15.5px; } html[data-style="airy"] .nav-link { font-size: 14px; }
+html[data-style="airy"] body { background: linear-gradient(135deg, #F4EFE5 0%, #E6EDE4 55%, #DDE7E2 100%) fixed; }
+html[data-style="airy"] .card, html[data-style="airy"] .pd-panel { background: rgba(255,255,255,.72); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.9); border-radius: 26px; box-shadow: 0 10px 34px rgba(31,74,69,.12); }
+html[data-style="airy"] .card-header { background: transparent; border-bottom-color: rgba(31,74,69,.08); }
+html[data-style="airy"] .topbar { background: rgba(255,255,255,.55); backdrop-filter: blur(14px); border-bottom: 0; margin: 10px 14px 0; border-radius: 999px; box-shadow: 0 8px 26px rgba(31,74,69,.12); }
+html[data-style="airy"] .btn { border-radius: 999px; padding-left: 15px; padding-right: 15px; }
+html[data-style="airy"] .tab-btn.active { border-bottom-color: transparent; background: var(--accent); color: #fff; border-radius: 999px; padding: 6px 15px; box-shadow: 0 6px 14px rgba(31,74,69,.28); text-shadow: none; }
+html[data-style="airy"] .tab-btn { padding: 6px 15px; border-radius: 999px; margin-right: 6px; }
+html[data-style="airy"] .tabs { border-bottom: 0; }
+html[data-style="airy"] .modal-dialog { border-radius: 28px; background: rgba(255,255,255,.92); backdrop-filter: blur(16px); }
+html[data-style="airy"] .toast { border-radius: 999px; }
+@media (min-width: 901px) {
+  html[data-style="airy"] .app-shell { padding: 12px 0 12px 12px; }
+  html[data-style="airy"] .sidebar { top: 12px; height: calc(100vh - 24px); border-radius: 28px; background: rgba(255,255,255,.78); backdrop-filter: blur(16px); color: var(--ink); box-shadow: 0 14px 40px rgba(31,74,69,.18); border: 1px solid rgba(255,255,255,.9); }
+  html[data-style="airy"] .brand { border-bottom-color: rgba(31,74,69,.12); }
+  html[data-style="airy"] .brand-name { color: var(--accent); }
+  html[data-style="airy"] .brand-sub { color: #A9793A; }
+  html[data-style="airy"] .nav-group-label { color: #A9793A; }
+  html[data-style="airy"] .nav-link { color: var(--accent); border-radius: 999px; }
+  html[data-style="airy"] .nav-link:hover { background: rgba(31,74,69,.08); }
+  html[data-style="airy"] .nav-link.active { background: var(--accent); color: #fff; box-shadow: 0 8px 18px rgba(31,74,69,.35); }
+  html[data-style="airy"] .sidebar-footer { color: var(--ink-muted); border-top-color: rgba(31,74,69,.12); }
+}
+
+/* ================= STYLE 3: EDITORIAL =================
+   Sharp corners, fine gold hairlines, spaced capitals in the menu, ivory canvas. */
+html[data-style="editorial"] { --radius: 3px; --radius-sm: 2px; --surface-alt: #FBF9F3; --border: #DCD2B8; }
+html[data-style="editorial"] body { background: #FBF9F3; }
+html[data-style="editorial"] .sidebar { background: #12312E; box-shadow: 6px 0 0 -4px var(--gold), 8px 0 26px rgba(22,59,55,.2); }
+html[data-style="editorial"] .nav-link { font-family: var(--font); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; border-radius: 0; border-left: 2px solid transparent; padding: 8px 10px; }
+html[data-style="editorial"] .nav-link.active { background: rgba(196,154,90,.16); color: #E7C98F; border-left-color: var(--gold); box-shadow: none; font-weight: 600; }
+html[data-style="editorial"] .brand-name { font-size: 20px; font-style: italic; }
+html[data-style="editorial"] .card { border-radius: 2px; border: 1px solid var(--border); border-top: 3px solid var(--gold); box-shadow: 0 3px 0 rgba(196,154,90,.18), var(--sh1); }
+html[data-style="editorial"] .card-header { background: #FBF7EC; border-radius: 0; }
+html[data-style="editorial"] .card-title { text-transform: uppercase; letter-spacing: .12em; font-size: 14px; font-family: var(--font); font-weight: 600; }
+html[data-style="editorial"] .topbar { background: #fff; border-bottom: 1px solid var(--gold); }
+html[data-style="editorial"] .topbar-title { font-style: italic; font-size: 23px; }
+html[data-style="editorial"] .btn { border-radius: 0; text-transform: uppercase; letter-spacing: .1em; font-size: 10.5px; padding: 7px 14px; }
+html[data-style="editorial"] .btn-primary { background: #12312E; border-color: #12312E; }
+html[data-style="editorial"] .tab-btn { font-family: var(--font); text-transform: uppercase; letter-spacing: .14em; font-size: 11px; }
+html[data-style="editorial"] .modal-dialog { border-radius: 0; border-top: 4px solid var(--gold); }
+html[data-style="editorial"] thead th, html[data-style="editorial"] th { text-transform: uppercase; letter-spacing: .1em; font-size: 10.5px; }
+html[data-style="editorial"] .toast { border-radius: 0; border-left: 4px solid var(--gold); }
+.pop-overlay { animation: fadeIn .25s ease-out both; backdrop-filter: blur(5px); }
+.pop-dialog { animation: popIn .45s var(--spring) both; box-shadow: var(--sh3) !important; }
